@@ -19,7 +19,7 @@ previous van driving home: c(i, D2) = d(i, D1) and c(i, D1) = d(i, D2).
 
 | Path | What it does |
 |---|---|
-| `commercial_fleet_route_optimizatio.ipynb` | Walk-through on the SUMO network: road graph, depots and stops, travel-time table, QUBO, exact solve, QAOA (ideal, noisy, DD + GZNE), and SUMO route export |
+| `commercial_fleet_route_optimization.ipynb` | Walk-through on the SUMO network: road graph, depots and stops, travel-time table, QUBO, exact solve, QAOA (ideal, noisy, DD + GZNE), and SUMO route export |
 | `src/fleetopt/two_depot.py` | `build_tour_qubo`, tour decoding, layouts (`sumo_layout`, `random_layout`, `layout_source`), brute force over plans, greedy rule |
 | `src/fleetopt/problem.py` | `load_road_graph`: the SUMO network as a directed graph weighted by free-flow travel time |
 | `src/fleetopt/exact.py` | `brute_force_qubo`: scores every QUBO bit string (up to 24 variables) |

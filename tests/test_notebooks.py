@@ -59,5 +59,5 @@ def outputs_text(nb):
 
 
 def test_two_depot_notebook_runs_and_is_optimal():
-    nb = execute("commercial_fleet_route_optimizatio.ipynb", TWO_DEPOT_CHECK, stop_before="## 7.")
+    nb = execute("commercial_fleet_route_optimization.ipynb", TWO_DEPOT_CHECK, stop_before="## 7.")
     assert "CHECK OK" in outputs_text(nb)
