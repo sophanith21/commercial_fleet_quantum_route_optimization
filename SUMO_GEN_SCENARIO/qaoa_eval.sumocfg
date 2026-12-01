@@ -1,0 +1,10 @@
+<sumoConfiguration>
+    <input>
+        <net-file value="osm.net.xml.gz"/>
+        <route-files value="osm.motorcycle.trips.xml,osm.passenger.trips.xml,osm.truck.trips.xml,qaoa_fleet.rou.xml"/>
+        <additional-files value="osm.poly.xml.gz,output.add.xml"/>
+    </input>
+    <output>
+        <tripinfo-output value="qaoa_tripinfos.xml"/>
+    </output>
+</sumoConfiguration>

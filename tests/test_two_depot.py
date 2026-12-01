@@ -205,7 +205,7 @@ def test_sumo_layout_qubo_matches_brute_force():
 
 @pytest.mark.slow
 def test_layout_0_is_the_notebook_scenario():
-    """Layout 0 (3 stops) reproduces preprocessing_new_problem.ipynb: same travel times, 847.5 s plan."""
+    """Layout 0 (3 stops) reproduces commercial_fleet_route_optimization.ipynb: same travel times, 847.5 s plan."""
     import os
     from fleetopt.problem import DEFAULT_NET, load_road_graph
     from fleetopt.two_depot import road_layout

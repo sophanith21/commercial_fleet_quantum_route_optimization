@@ -28,7 +28,7 @@ print("CHECK OK", round(best, 2))
 """
 
 
-def execute(name, extra_cell=None):
+def execute(name, extra_cell=None, stop_before=None):
     for mod in ("nbclient", "nbformat", "ipykernel", "sumolib", "matplotlib"):
         pytest.importorskip(mod)
     if not os.path.exists(NET):
@@ -37,6 +37,9 @@ def execute(name, extra_cell=None):
     from nbclient import NotebookClient
 
     nb = nbformat.read(os.path.join(ROOT, name), as_version=4)
+    if stop_before:
+        cut = next((i for i, c in enumerate(nb.cells) if c.cell_type == "markdown" and c.source.lstrip().startswith(stop_before)), len(nb.cells))
+        nb.cells = nb.cells[:cut]
     for cell in nb.cells:
         if cell.cell_type == "code":
             cell.source = "\n".join(l for l in cell.source.splitlines() if not l.lstrip().startswith("%"))
@@ -56,5 +59,5 @@ def outputs_text(nb):
 
 
 def test_two_depot_notebook_runs_and_is_optimal():
-    nb = execute("preprocessing_new_problem.ipynb", TWO_DEPOT_CHECK)
+    nb = execute("commercial_fleet_route_optimization.ipynb", TWO_DEPOT_CHECK, stop_before="## 7.")
     assert "CHECK OK" in outputs_text(nb)

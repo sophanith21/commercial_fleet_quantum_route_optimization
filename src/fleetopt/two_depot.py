@@ -88,7 +88,7 @@ def _travel_times(G, nodes: dict) -> dict:
 
 
 def notebook_layout(G):
-    """The scenario of preprocessing_new_problem.ipynb: D1, D2 and stops A, B, C.
+    """The scenario of commercial_fleet_route_optimization.ipynb: D1, D2 and stops A, B, C.
 
     Same rules and random sequence as the notebook (seed 42): two random depots; A and B east
     of D1 and at least 1,000 m from it; C moved into the area x 2,500-5,000 m, y 2,500-6,000 m,
