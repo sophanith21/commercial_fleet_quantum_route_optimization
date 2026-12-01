@@ -2,6 +2,7 @@ import numpy as np
 import pytest
 
 from fleetopt.hamiltonian import (
+    assignment_to_bitstring,
     bitstring_to_assignment,
     ising_to_cost_hamiltonian,
     qubo_to_cost_hamiltonian,
@@ -97,6 +98,16 @@ def test_cost_hamiltonian_matches_report_tours_raw_and_normalised():
             assert decode_tour(bitstring_to_assignment(bitstring, variables)) == tour
             assert _pauli_expectation(H, bitstring) == pytest.approx(dist * scale, abs=1e-8)
             assert total_distance(d, tour) == pytest.approx(dist)
+
+
+def test_assignment_to_bitstring_round_trip():
+    d = distance_matrix(REPORT_COORDS)
+    _, variables, _, _ = build_tour_qubo(d, REPORT_DESTS)
+    for _, tour in brute_force_plans(d, REPORT_DESTS):
+        x = encode_tour(tour)
+        bitstring = assignment_to_bitstring(x, variables)
+        assert bitstring == "".join(str(x[v]) for v in reversed(variables))
+        assert bitstring_to_assignment(bitstring, variables) == x
 
 
 def test_bitstring_to_assignment_invalid_length():

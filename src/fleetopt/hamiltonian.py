@@ -79,6 +79,11 @@ def qubo_to_cost_hamiltonian(Q: dict, variables: list, offset: float = 0.0):
     return ising_to_cost_hamiltonian(h, J, ising_offset, variables)
 
 
+def assignment_to_bitstring(x: dict, variables: list) -> str:
+    """Inverse of bitstring_to_assignment: {variable: 0 or 1} -> Qiskit bitstring (qubit 0 rightmost)."""
+    return "".join(str(int(x[v])) for v in reversed(variables))
+
+
 def bitstring_to_assignment(bitstring: str, variables: list) -> dict:
     """Convert a Qiskit measurement bitstring (little-endian) to {variable: 0 or 1}.
 
