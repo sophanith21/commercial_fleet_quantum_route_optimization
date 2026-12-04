@@ -19,7 +19,7 @@ previous van driving home: c(i, D2) = d(i, D1) and c(i, D1) = d(i, D2).
 
 | Path | What it does |
 |---|---|
-| `commercial_fleet_route_optimizatio.ipynb` | Walk-through on the SUMO network: road graph, depots and stops, travel-time table, QUBO, exact solve, QAOA (ideal, noisy, DD + GZNE), and SUMO route export |
+| `commercial_fleet_route_optimization.ipynb` | Walk-through on the SUMO network: road graph, depots and stops, travel-time table, QUBO, exact solve, QAOA (ideal, noisy, DD + GZNE), and SUMO route export |
 | `src/fleetopt/two_depot.py` | `build_tour_qubo`, tour decoding, layouts (`sumo_layout`, `random_layout`, `layout_source`), brute force over plans, greedy rule |
 | `src/fleetopt/problem.py` | `load_road_graph`: the SUMO network as a directed graph weighted by free-flow travel time |
 | `src/fleetopt/exact.py` | `brute_force_qubo`: scores every QUBO bit string (up to 24 variables) |
@@ -27,6 +27,7 @@ previous van driving home: c(i, D2) = d(i, D1) and c(i, D1) = d(i, D2).
 | `src/fleetopt/evaluate.py` | `qubo_matrix` helper |
 | `scripts/two_depot_penalty_sweep.py` | Penalty weight A against annealing success, raw against normalised QUBO → `results/two_depot_penalty_sweep.csv` |
 | `scripts/two_depot_benchmark.py` | Every solver's result and run time against the optimum → `results/two_depot_benchmark.csv` |
+| `scripts/two_depot_optima.py` | Exact optimum of each layout as tours and Qiskit bitstrings (ties included), the reference for QAOA → `results/two_depot_optima.json` |
 | `scripts/two_depot_charts.py` | Solver comparison figure (`--all`: plus energy landscape, penalty sweep, benchmark and tours) → `results/figures/` |
 | `tests/` | pytest suite: QUBO correctness and solvers, scripts, notebook |
 | `SUMO_GEN_SCENARIO/` | SUMO network and scenario files |
@@ -46,6 +47,7 @@ python -m pytest -m "not slow"              # skip the tests that need the SUMO 
 python scripts/two_depot_penalty_sweep.py   # -> results/two_depot_penalty_sweep.csv
 python scripts/two_depot_benchmark.py       # -> results/two_depot_benchmark.csv
 python scripts/two_depot_charts.py --all    # -> results/figures/*.png
+python scripts/two_depot_optima.py          # -> results/two_depot_optima.json (QAOA reference bitstrings)
 ```
 
 Layouts are real junctions of the SUMO road network by default: two depots and n stops drawn at
