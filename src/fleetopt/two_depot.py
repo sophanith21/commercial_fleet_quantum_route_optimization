@@ -122,6 +122,12 @@ def road_layout(G, seed: int, n: int):
     return sumo_layout(G, seed, n)
 
 
+def tour_variables(destinations: list) -> list:
+    """Variable order used by the merged-tour two-depot QUBO."""
+    nodes = [D2, *destinations]
+    return [(node, position) for node in nodes for position in range(1, len(nodes) + 1)]
+
+
 def layout_source(source: str = "sumo", net_path: str | None = None):
     """Return make(seed, n) -> (d, destinations) for 'sumo' (road network) or 'random' layouts.
 
@@ -141,7 +147,7 @@ def build_tour_qubo(d: dict, destinations: list, A: float | None = None, B: floa
     nodes = [D2, *destinations]
     P = len(nodes)                      # positions 1..P
     positions = range(1, P + 1)
-    variables = [(i, p) for i in nodes for p in positions]
+    variables = tour_variables(destinations)
     index = {v: k for k, v in enumerate(variables)}
     if A is None:
         A = 2 * B * max_tour_cost(d, destinations)
