@@ -1,5 +1,5 @@
 {
-    "bitstring": "0010100000010100",
+    "bitstring": "1000010000010010",
     "variable_order": [
         {
             "index": 0,
@@ -85,7 +85,7 @@
     "active_variables": [
         {
             "node": "D2",
-            "position": 3
+            "position": 2
         },
         {
             "node": "A",
@@ -93,19 +93,19 @@
         },
         {
             "node": "B",
-            "position": 4
+            "position": 3
         },
         {
             "node": "C",
-            "position": 2
+            "position": 4
         }
     ],
     "tour": [
         "D1",
         "A",
-        "C",
         "D2",
-        "B"
+        "B",
+        "C"
     ],
     "vehicles": {
         "van_1": {
@@ -113,13 +113,11 @@
             "route": [
                 "D1",
                 "A",
-                "C",
                 "D1"
             ],
             "start_depot": "D1",
             "stops": [
-                "A",
-                "C"
+                "A"
             ],
             "end_depot": "D1"
         },
@@ -128,11 +126,13 @@
             "route": [
                 "D2",
                 "B",
+                "C",
                 "D2"
             ],
             "start_depot": "D2",
             "stops": [
-                "B"
+                "B",
+                "C"
             ],
             "end_depot": "D2"
         }

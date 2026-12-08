@@ -6,6 +6,10 @@ import heapq
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from fleetopt.problem import load_road_graph
+from fleetopt.two_depot import notebook_layout
+import sumolib
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
@@ -13,30 +17,10 @@ from fleetopt.hamiltonian import bitstring_to_assignment
 from fleetopt.two_depot import decode_tour, split_routes, tour_variables
 
 
-# ============================================================
-# CONFIGURATION
-# ============================================================
-
-# Default bitstring: Ideal QAOA
-DEFAULT_BITSTRING = "1000001000010100"
-
 DESTINATIONS = ["A", "B", "C"]
 
 OUTPUT_FILE = Path("results/sumo_route_input.json")
 OUTPUT_ROUTES_FILE = Path("SUMO_GEN_SCENARIO/qaoa_fleet.rou.xml")
-
-
-# ============================================================
-# QUBO VARIABLE ORDER
-# ============================================================
-
-def create_variables():
-    return tour_variables(DESTINATIONS)
-
-
-# ============================================================
-# TOUR DECODING
-# ============================================================
 
 # ============================================================
 # PREPARE SUMO INPUT
@@ -44,7 +28,7 @@ def create_variables():
 
 def prepare_sumo_data(bitstring):
 
-    variables = create_variables()
+    variables = tour_variables(DESTINATIONS)
 
     # Step 1: Decode bitstring.
     assignment = bitstring_to_assignment(
@@ -195,9 +179,6 @@ def route_edge_ids(net, waypoint_nodes):
 
 def prepare_sumo_route_xml(results, net_path):
     """Build a SUMO routes XML file for each labeled bitstring."""
-    from fleetopt.problem import load_road_graph
-    from fleetopt.two_depot import notebook_layout
-    import sumolib
 
     G = load_road_graph(str(net_path))
     _, _, named_nodes = notebook_layout(G)
@@ -241,11 +222,9 @@ def prepare_sumo_route_xml(results, net_path):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Convert one or two QAOA bitstrings into named and SUMO routes."
+        description="Convert one QAOA bitstring into SUMO routes."
     )
-    parser.add_argument("bitstring", nargs="?", help="One 16-bit result")
-    parser.add_argument("--ideal", help="Ideal benchmark bitstring")
-    parser.add_argument("--noisy", help="Noisy benchmark bitstring")
+    parser.add_argument("bitstring", nargs="?", help="QAOA result bitstring")
     parser.add_argument("--json", dest="json_output", type=Path, default=OUTPUT_FILE)
     parser.add_argument("--rou", dest="rou_output", type=Path, default=OUTPUT_ROUTES_FILE)
     parser.add_argument(
@@ -255,49 +234,26 @@ def main():
     )
     args = parser.parse_args()
 
-    if args.ideal or args.noisy:
-        labeled = {}
-        if args.ideal:
-            labeled["ideal"] = args.ideal
-        if args.noisy:
-            labeled["noisy"] = args.noisy
-    else:
-        labeled = {"result": args.bitstring or DEFAULT_BITSTRING}
+    try:
+        data = prepare_sumo_data(args.bitstring)
+    except ValueError as error:
+        parser.error(str(error))
 
     print("\n" + "=" * 60)
     print("QAOA BITSTRING TO SUMO ROUTE CONVERTER")
     print("=" * 60)
+    print(f"\nBitstring: {data['bitstring']}")
+    print("Decoded tour: " + " -> ".join(data["tour"]))
 
-    prepared = {}
-    for label, bitstring in labeled.items():
-        try:
-            data = prepare_sumo_data(bitstring)
-        except ValueError as error:
-            print(f"\nERROR ({label}): {error}")
-            continue
-
-        prepared[label] = data
-        print(f"\n{label.upper()} bitstring: {data['bitstring']}")
-        print("  Decoded tour: " + " -> ".join(data["tour"]))
-        for vehicle in data["vehicles"].values():
-            print(
-                f"  {vehicle['vehicle_id']}: "
-                + " -> ".join(vehicle["route"])
-            )
-
-    if not prepared:
-        raise SystemExit(1)
+    for vehicle in data["vehicles"].values():
+        print(f"  {vehicle['vehicle_id']}: " + " -> ".join(vehicle["route"]))
 
     args.json_output.parent.mkdir(parents=True, exist_ok=True)
-    if len(prepared) == 1:
-        json_data = next(iter(prepared.values()))
-    else:
-        json_data = prepared
-    with open(args.json_output, "w", encoding="utf-8") as file:
-        json.dump(json_data, file, indent=4)
+    with args.json_output.open("w", encoding="utf-8") as file:
+        json.dump(data, file, indent=4)
 
     try:
-        route_root = prepare_sumo_route_xml(prepared, args.net)
+        route_root = prepare_sumo_route_xml({"result": data}, args.net)
         args.rou_output.parent.mkdir(parents=True, exist_ok=True)
         ET.ElementTree(route_root).write(
             args.rou_output,
@@ -308,10 +264,8 @@ def main():
     except (ImportError, ModuleNotFoundError) as error:
         routes_message = f"not generated (missing dependency: {error})"
 
-    print("\n" + "-" * 60)
-    print(f"SUMO JSON input saved to: {args.json_output}")
+    print(f"\nSUMO JSON input saved to: {args.json_output}")
     print(f"SUMO route XML saved to: {routes_message}")
-    print("-" * 60)
 
 
 if __name__ == "__main__":
