@@ -102,7 +102,7 @@ project report.
   where listing is impossible, against strong classical routers such as OR-Tools or LKH.
 
 ---
-AI Acknowledgement
+## AI Acknowledgement
 The students acknowledge the use of Gemini Neon (Antigravity), Claude Opus 5.5, Grok, and ChatGPT to help check if the interpretation of the results are correct and explain why if not. The prompts used are "is my statement holding up?". “Is this statement correct?”, “why does this random guess problem cause ZNE to fail”, “how to convert the defined math model into code with a step-by-step explanation”, “Explain the logic behind this provided code snippet.”, “Explain why does this work this way?”  and "take the results from the benchmark and penalty sweep and interpret the figures based on it", and many more. The outputs from these prompts were used to enrich the understanding of the quantum project and the general concept as a whole. 
 
 For the code, AI assisted in almost the entire coding process. The students reviewed, tested, and verified all AI-assisted parts, either by their own understanding or by copying it to ask another AI or the AI that generated them. 
