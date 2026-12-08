@@ -1,0 +1,140 @@
+{
+    "bitstring": "0010100000010100",
+    "variable_order": [
+        {
+            "index": 0,
+            "node": "D2",
+            "position": 1
+        },
+        {
+            "index": 1,
+            "node": "D2",
+            "position": 2
+        },
+        {
+            "index": 2,
+            "node": "D2",
+            "position": 3
+        },
+        {
+            "index": 3,
+            "node": "D2",
+            "position": 4
+        },
+        {
+            "index": 4,
+            "node": "A",
+            "position": 1
+        },
+        {
+            "index": 5,
+            "node": "A",
+            "position": 2
+        },
+        {
+            "index": 6,
+            "node": "A",
+            "position": 3
+        },
+        {
+            "index": 7,
+            "node": "A",
+            "position": 4
+        },
+        {
+            "index": 8,
+            "node": "B",
+            "position": 1
+        },
+        {
+            "index": 9,
+            "node": "B",
+            "position": 2
+        },
+        {
+            "index": 10,
+            "node": "B",
+            "position": 3
+        },
+        {
+            "index": 11,
+            "node": "B",
+            "position": 4
+        },
+        {
+            "index": 12,
+            "node": "C",
+            "position": 1
+        },
+        {
+            "index": 13,
+            "node": "C",
+            "position": 2
+        },
+        {
+            "index": 14,
+            "node": "C",
+            "position": 3
+        },
+        {
+            "index": 15,
+            "node": "C",
+            "position": 4
+        }
+    ],
+    "active_variables": [
+        {
+            "node": "D2",
+            "position": 3
+        },
+        {
+            "node": "A",
+            "position": 1
+        },
+        {
+            "node": "B",
+            "position": 4
+        },
+        {
+            "node": "C",
+            "position": 2
+        }
+    ],
+    "tour": [
+        "D1",
+        "A",
+        "C",
+        "D2",
+        "B"
+    ],
+    "vehicles": {
+        "van_1": {
+            "vehicle_id": "van_1",
+            "route": [
+                "D1",
+                "A",
+                "C",
+                "D1"
+            ],
+            "start_depot": "D1",
+            "stops": [
+                "A",
+                "C"
+            ],
+            "end_depot": "D1"
+        },
+        "van_2": {
+            "vehicle_id": "van_2",
+            "route": [
+                "D2",
+                "B",
+                "D2"
+            ],
+            "start_depot": "D2",
+            "stops": [
+                "B"
+            ],
+            "end_depot": "D2"
+        }
+    }
+}

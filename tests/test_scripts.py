@@ -68,6 +68,26 @@ def test_benchmark_output(benchmark_csv):
         assert r["tabu"] != "invalid" and r["sa"] != "invalid"
 
 
+def test_optima_output(tmp_path):
+    import json
+
+    from fleetopt.hamiltonian import bitstring_to_assignment
+    from fleetopt.two_depot import decode_tour
+
+    out = tmp_path / "optima.json"
+    run("two_depot_optima.py", "--dests", 3, 4, "--layouts", 2, "--source", "random", "--out", out)
+    layouts = json.loads(out.read_text())["layouts"]
+    assert len(layouts) == 2 * 2
+    for lay in layouts:
+        variables = [tuple(v) for v in lay["variables"]]
+        assert len(lay["bitstrings"]) == lay["n_optimal"] >= 1
+        assert lay["second_best_s"] >= lay["optimum_s"]
+        assert lay["opt_energy"] == pytest.approx(lay["optimum_s"] / lay["max_c"])
+        for o in lay["optimal"]:
+            assert len(o["bitstring"]) == (lay["dests"] + 1) ** 2
+            assert decode_tour(bitstring_to_assignment(o["bitstring"], variables)) == o["tour"]
+
+
 def needs_sumo():
     pytest.importorskip("sumolib")
     if not os.path.exists(NET):

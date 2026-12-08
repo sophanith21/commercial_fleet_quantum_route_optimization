@@ -88,7 +88,7 @@ def _travel_times(G, nodes: dict) -> dict:
 
 
 def notebook_layout(G):
-    """The scenario of commercial_fleet_route_optimizatio.ipynb: D1, D2 and stops A, B, C.
+    """The scenario of commercial_fleet_route_optimization.ipynb: D1, D2 and stops A, B, C.
 
     Same rules and random sequence as the notebook (seed 42): two random depots; A and B east
     of D1 and at least 1,000 m from it; C moved into the area x 2,500-5,000 m, y 2,500-6,000 m,
@@ -122,6 +122,12 @@ def road_layout(G, seed: int, n: int):
     return sumo_layout(G, seed, n)
 
 
+def tour_variables(destinations: list) -> list:
+    """Variable order used by the merged-tour two-depot QUBO."""
+    nodes = [D2, *destinations]
+    return [(node, position) for node in nodes for position in range(1, len(nodes) + 1)]
+
+
 def layout_source(source: str = "sumo", net_path: str | None = None):
     """Return make(seed, n) -> (d, destinations) for 'sumo' (road network) or 'random' layouts.
 
@@ -141,7 +147,7 @@ def build_tour_qubo(d: dict, destinations: list, A: float | None = None, B: floa
     nodes = [D2, *destinations]
     P = len(nodes)                      # positions 1..P
     positions = range(1, P + 1)
-    variables = [(i, p) for i in nodes for p in positions]
+    variables = tour_variables(destinations)
     index = {v: k for k, v in enumerate(variables)}
     if A is None:
         A = 2 * B * max_tour_cost(d, destinations)
